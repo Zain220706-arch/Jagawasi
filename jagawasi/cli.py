@@ -13,12 +13,39 @@ def main(argv=None) -> int:
     p.add_argument("url")
     p.add_argument("--i-have-permission", action="store_true",
                    help="confirm you own the target or have written authorisation")
+    p.add_argument("--active", action="store_true",
+                   help="run safe active checks on an authorized target")
+    p.add_argument("--active-reflection-path", default="/",
+                   help="path for inert reflection check")
+    p.add_argument("--active-sqli-path",
+                   help="explicit staging endpoint for SQL error indicator")
+    p.add_argument("--active-auth-path",
+                   help="explicit protected staging endpoint for auth boundary check")
     p.add_argument("--out", default="reports", help="output directory (default: reports)")
     p.add_argument("--fail-under", type=int, default=0, help="exit 1 if score is below this (for CI)")
     a = p.parse_args(argv)
     print(BANNER)
     try:
-        r = scan(a.url, consent=a.i_have_permission)
+        endpoints = None
+        if a.active:
+            endpoints = {"reflection": a.active_reflection_path}
+            if a.active_sqli_path:
+                endpoints["sqli"] = a.active_sqli_path
+            if a.active_auth_path:
+                endpoints["auth"] = a.active_auth_path
+
+        if a.active:
+            r = scan(
+                a.url,
+                consent=a.i_have_permission,
+                active=True,
+                active_endpoints=endpoints,
+            )
+        else:
+            r = scan(
+                a.url,
+                consent=a.i_have_permission,
+            )
     except (PermissionError, RuntimeError) as e:
         print(f"[!] {e}"); return 2
     j, h = save_reports(r, a.out)

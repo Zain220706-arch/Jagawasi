@@ -1,7 +1,38 @@
+﻿# Python
 __pycache__/
-.venv/
-reports/*
-!reports/.gitkeep
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
 
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Windows
 desktop.ini
+**/desktop.ini
+
+# Generated scan reports
+/reports/*
+!/reports/.gitkeep

@@ -102,7 +102,11 @@ def _reason(r: dict) -> str:
 
 
 def _row(f: dict) -> str:
-    sev = f'<span class="sev sev-{f["severity"]}">{SEV_NAME[f["severity"]]}</span>'
+    if f.get("status") not in {"pass", "fail"}:
+        return ""
+    severity = f["severity"]
+    safe_severity = severity if severity in SEV_NAME else "info"
+    sev = f'<span class="sev sev-{safe_severity}">{SEV_NAME[safe_severity]}</span>'
     ev = f'<span class="ev">{E(f["evidence"])}</span>'
     head = f'<span class="box"></span><span class="t">{E(f["title"])}</span>'
     if f["status"] == "pass":
@@ -117,7 +121,10 @@ def _row(f: dict) -> str:
 
 def render_html(r: dict, back_link: str = "") -> str:
     risk = r["risk"]
-    findings = r["findings"]
+    findings = [
+        f for f in r["findings"]
+        if f.get("status") in {"pass", "fail", "skip"}
+    ]
     skipped = sum(1 for f in findings if f["status"] == "skip")
     failed = [f for f in findings if f["status"] == "fail"]
 
@@ -133,16 +140,34 @@ def render_html(r: dict, back_link: str = "") -> str:
         sections.append(f'<h2>{E(cat.capitalize())}<span class="pen">{score} / 100</span></h2>' + "".join(_row(f) for f in rows))
 
     iso_rows = "".join(
-        f'<tr><td class="pen">{E(c.split(" ", 1)[0])}</td><td>{E(c.split(" ", 1)[1])}</td>'
-        f'<td class="tally">{"<i></i>" * n}</td></tr>' for c, n in r["iso_heatmap"].items())
+        f'<tr><td class="pen">{E(parts[0])}</td><td>{E(parts[1])}</td>'
+        f'<td class="tally">{"<i></i>" * n}</td></tr>'
+        for c, n in r["iso_heatmap"].items()
+        if isinstance(c, str)
+        and len(parts := c.split(" ", 1)) == 2
+        and parts[0]
+        and parts[1]
+        and isinstance(n, int)
+        and not isinstance(n, bool)
+        and n >= 0
+    )
     iso_html = (f'<h2>ISO/IEC 27001:2022 controls affected</h2><table>{iso_rows}</table>'
                 '<p class="note">One mark for each failed check that maps to the control.</p>') if iso_rows else ""
 
     grades = "".join(f'<span class="{"on" if g == risk["grade"] else ""}">{g}</span>' for g in "FDCBA")
     notes = "".join(f"<p>{E(n)}</p>" for n in r["notes"])
     skip_note = f"<p>{skipped} check(s) did not apply to this target and were left out.</p>" if skipped else ""
-    back = f'<p class="back"><a href="{E(back_link)}">Back to inspections</a></p>' if back_link else ""
-    oc = OUTCOME_CLASS[risk["outcome"]]
+    safe_back_link = (
+        back_link
+        if back_link.startswith("/") and not back_link.startswith("//")
+        and "\\" not in back_link
+        else ""
+    )
+    back = (
+        f'<p class="back"><a href="{E(safe_back_link)}">Back to inspections</a></p>'
+        if safe_back_link else ""
+    )
+    oc = OUTCOME_CLASS.get(risk["outcome"], "")
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jagawasi inspection: {E(r['target'])}</title>{FONT_LINK}<style>{CSS}</style></head><body><main class="sheet">{back}
@@ -161,10 +186,31 @@ def render_html(r: dict, back_link: str = "") -> str:
 
 
 def save_reports(r: dict, out_dir: str) -> tuple[Path, Path]:
-    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
     stamp = r["scanned_at"].replace(":", "").replace("-", "")[:15]
-    host = "".join(ch if ch.isalnum() else "_" for ch in r["target"].split("//")[-1])[:40]
-    j, h = out / f"jagawasi_{host}_{stamp}.json", out / f"jagawasi_{host}_{stamp}.html"
+    host = "".join(
+        ch if ch.isalnum() else "_"
+        for ch in r["target"].split("//")[-1]
+    )[:40]
+
+    base = f"jagawasi_{host}_{stamp}"
+    j = out / f"{base}.json"
+    h = out / f"{base}.html"
+
+    counter = 1
+    while j.exists() or h.exists():
+        suffix = f"_{counter}"
+        j = out / f"{base}{suffix}.json"
+        h = out / f"{base}{suffix}.html"
+        counter += 1
+
     j.write_text(json.dumps(r, indent=2), encoding="utf-8")
     h.write_text(render_html(r), encoding="utf-8")
+
     return j, h
+
+
+
+

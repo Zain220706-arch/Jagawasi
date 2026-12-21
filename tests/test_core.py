@@ -52,3 +52,85 @@ def test_outcome_rules():
     assert score_findings(crit)["outcome"] == "Fail"
     assert score_findings(high)["outcome"] == "Conditional pass"
     assert score_findings([])["outcome"] == "Pass"
+def test_grade_boundaries():
+    assert grade(90) == "A"
+    assert grade(89) == "B"
+    assert grade(80) == "B"
+    assert grade(79) == "C"
+    assert grade(70) == "C"
+    assert grade(69) == "D"
+    assert grade(60) == "D"
+    assert grade(59) == "F"
+
+
+def test_score_never_below_zero():
+    findings = [
+        {"status": "fail", "severity": "critical", "category": "X"}
+        for _ in range(10)
+    ]
+    assert score_findings(findings)["score"] == 0
+
+
+def test_pass_findings_do_not_reduce_score():
+    findings = [
+        {"status": "pass", "severity": "critical", "category": "X"}
+    ]
+    assert score_findings(findings)["score"] == 100
+
+
+def test_category_score_is_bounded():
+    findings = [
+        {"status": "fail", "severity": "critical", "category": "X"}
+        for _ in range(10)
+    ]
+    assert score_findings(findings)["categories"]["X"] == 0
+
+def test_info_failure_does_not_reduce_score():
+    findings = [
+        {"status": "fail", "severity": "info", "category": "X"}
+    ]
+    result = score_findings(findings)
+
+    assert result["score"] == 100
+    assert result["counts"]["info"] == 1
+
+
+def test_multiple_categories_are_scored_independently():
+    findings = [
+        {"status": "fail", "severity": "high", "category": "Transport"},
+        {"status": "fail", "severity": "low", "category": "Cookies"},
+    ]
+    result = score_findings(findings)
+
+    assert result["categories"]["Transport"] == 70
+    assert result["categories"]["Cookies"] == 94
+
+
+def test_skipped_finding_does_not_reduce_score():
+    findings = [
+        {"status": "skip", "severity": "critical", "category": "TLS"}
+    ]
+    result = score_findings(findings)
+
+    assert result["score"] == 100
+    assert result["counts"]["critical"] == 0
+
+
+def test_mixed_severity_counts_are_correct():
+    findings = [
+        {"status": "fail", "severity": "critical", "category": "A"},
+        {"status": "fail", "severity": "high", "category": "B"},
+        {"status": "fail", "severity": "medium", "category": "C"},
+        {"status": "fail", "severity": "low", "category": "D"},
+        {"status": "fail", "severity": "info", "category": "E"},
+    ]
+    result = score_findings(findings)
+
+    assert result["score"] == 49
+    assert result["counts"] == {
+        "critical": 1,
+        "high": 1,
+        "medium": 1,
+        "low": 1,
+        "info": 1,
+    }

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jagawasi"
+version = "1.0.0"
+description = "Web Security Posture and Compliance Intelligence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+dependencies = [
+    "requests>=2.31",
+    "certifi>=2024.2.2",
+    "flask>=3.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "coverage"
+]
+
+[project.scripts]
+jagawasi = "jagawasi.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jagawasi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
