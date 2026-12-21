@@ -1,4 +1,4 @@
-# Step by Step: from zero to a LinkedIn-ready portfolio project
+# Step by Step
 
 ## Step 1 — Run it (30 min)
 1. Install Python 3.10+, unzip the project, open a terminal in the folder.
