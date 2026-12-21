@@ -1,96 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jagawasi inspection: http://127.0.0.1:5000/</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"><style>
-:root{--canvas:#dde2e7;--sheet:#fdfdfc;--ink:#1f252c;--muted:#59636e;--rule:#c8ced5;--tint:#f0f2f4;--pen:#1c3aa0;
---c-critical:#a4161a;--c-high:#bd4b17;--c-medium:#8f6a00;--c-low:#46586f;--c-info:#66707b;--pass:#1b7447;--fail:#a4161a}
-@media (prefers-color-scheme:dark){:root{--canvas:#14171a;--sheet:#1c2024;--ink:#e4e8ec;--muted:#98a2ad;--rule:#363d45;--tint:#242930;--pen:#9db2ff;
---c-critical:#ff8a80;--c-high:#ffa66b;--c-medium:#e3b341;--c-low:#9fb3cc;--c-info:#98a2ad;--pass:#6fcf97;--fail:#ff8a80}}
-*{box-sizing:border-box}
-html{background:var(--canvas)}
-body{margin:0;color:var(--ink);font:15px/1.55 "Archivo","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
-a{color:var(--pen)}
-.sheet{max-width:900px;margin:32px auto;background:var(--sheet);border:1px solid var(--rule);padding:44px 52px 40px}
-.back{margin:0 0 18px;font-size:14px}
-.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.mast b{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.mast span{color:var(--muted);font-size:13px}
-h1{font-size:28px;line-height:1.15;font-weight:700;margin:22px 0 14px;letter-spacing:-.01em}
-table{border-collapse:collapse;width:100%}
-th{font-weight:500;color:var(--muted);text-align:left;white-space:nowrap}
-th,td{padding:7px 18px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.meta th{width:86px}
-.pen{color:var(--pen);font-weight:500;overflow-wrap:anywhere}
-.result{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin:30px 0 8px}
-.stamp{display:inline-block;border:3px solid currentColor;border-radius:3px;padding:7px 20px 9px;font-weight:800;font-size:34px;line-height:1.05;
-text-align:center;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 3px currentColor;margin:6px 10px 6px 4px}
-.o-fail{color:var(--fail)}.o-cond{color:var(--c-medium)}.o-pass{color:var(--pass)}
-.scoreline{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
-.scoreline b{font-size:46px;line-height:1;font-weight:700;color:var(--pen)}
-.scoreline small{font-size:15px;color:var(--muted);margin-left:6px}
-.grades{display:inline-flex;border:1px solid var(--ink)}
-.grades span{width:30px;text-align:center;font-weight:600;padding:4px 0;border-right:1px solid var(--ink)}
-.grades span:last-child{border-right:0}
-.grades .on{background:var(--ink);color:var(--sheet)}
-.reason{margin:10px 0 0;max-width:54ch}
-h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px;font-weight:700;margin:36px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
-h2 .pen{font-size:14px}
-ol.first{margin:12px 0 0;padding-left:24px}
-ol.first li{margin:0 0 12px;padding-left:6px}
-ol.first b{display:block;font-weight:700}
-ol.first span{color:var(--muted)}
-.chk{border-bottom:1px solid var(--rule)}
-.chk>summary,.chk>.row{display:grid;grid-template-columns:24px minmax(0,1.1fr) 72px minmax(0,1fr) 14px;gap:12px;align-items:start;padding:9px 0;list-style:none}
-.chk>summary{cursor:pointer}
-.chk>summary::-webkit-details-marker{display:none}
-.chk>summary:hover{background:var(--tint)}
-.chk>summary:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
-.chk>summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:6px 2px 0 0;justify-self:end}
-.chk[open]>summary::after{transform:rotate(-135deg);margin-top:9px}
-.t{font-weight:500}
-.sev{font-weight:600;font-size:13px;padding-top:1px}
-.sev-critical{color:var(--c-critical)}.sev-high{color:var(--c-high)}.sev-medium{color:var(--c-medium)}.sev-low{color:var(--c-low)}.sev-info{color:var(--c-info)}
-.ev{color:var(--pen);font-size:13px;overflow-wrap:anywhere;padding-top:1px}
-.box{position:relative;width:16px;height:16px;margin-top:3px;border:1.5px solid var(--ink);border-radius:2px}
-.fail .box::before,.fail .box::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--fail);transform:translate(-50%,-50%) rotate(45deg)}
-.fail .box::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.pass .box::before{content:"";position:absolute;left:4px;top:-1px;width:5px;height:10px;border:solid var(--pass);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.body{padding:2px 0 16px 36px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.body h4{margin:0 0 2px;font-size:13px;font-weight:700}
-.body p{margin:0}
-pre{margin:12px 0 0;padding:10px 12px;background:var(--tint);border:1px solid var(--rule);overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
-.map{margin-top:10px!important;color:var(--muted);font-size:13px}
-.tally i{display:inline-block;width:9px;height:15px;margin-right:3px;background:var(--ink);vertical-align:-3px}
-.note{color:var(--muted);font-size:13px;margin:10px 0 0}
-.foot{margin-top:38px;padding-top:12px;border-top:2px solid var(--ink);color:var(--muted);font-size:13px}
-.foot p{margin:0 0 4px}
-@media (max-width:700px){
-.sheet{margin:0;border:0;padding:24px 18px}
-.result{grid-template-columns:1fr;gap:14px}
-.two{grid-template-columns:1fr}
-.chk>summary,.chk>.row{grid-template-columns:24px minmax(0,1fr) 14px;gap:2px 12px}
-.chk>summary>.sev,.chk>summary>.ev,.chk>.row>.ev{grid-column:2}
-.chk>summary::after{grid-column:3;grid-row:1}
-.body{padding-left:0}}
-@media print{html{background:#fff}.sheet{margin:0;border:0;padding:0;max-width:none}.chk>summary::after{display:none}}
-</style></head><body><main class="sheet">
-<div class="mast"><b>Jagawasi</b><span>Passive inspection, no changes made to the target</span></div>
-<h1>Web security posture inspection</h1>
-<table class="meta"><tr><th>Target</th><td class="pen">http://127.0.0.1:5000/</td></tr>
-<tr><th>Inspected</th><td class="pen">20 Dec 2026, 23:17 UTC</td></tr>
-<tr><th>Method</th><td>Ordinary GET requests and one TLS handshake</td></tr>
-<tr><th>Tool</th><td>Jagawasi 1.0.0</td></tr></table>
-<section class="result"><div class="stamp o-fail">Fail</div>
-<div><div class="scoreline"><span><b>0</b><small>out of 100</small></span><span class="grades" aria-label="Grade F"><span class="on">F</span><span class="">D</span><span class="">C</span><span class="">B</span><span class="">A</span></span></div>
-<p class="reason">13 of 13 checks need attention. The most serious: Site is served over HTTPS.</p></div></section>
-<h2>Fix these first</h2><ol class="first"><li><b>Site is served over HTTPS</b><span>Serve the whole site over HTTPS with a valid certificate (e.g. Let&#x27;s Encrypt).</span></li><li><b>HTTP redirects to HTTPS</b><span>Redirect all port-80 traffic to HTTPS with a permanent redirect.</span></li><li><b>Cookies set the Secure flag</b><span>Add the Secure attribute to every cookie.</span></li></ol><h2>Transport security<span class="pen">20 / 100</span></h2><details class="chk fail" open><summary><span class="box"></span><span class="t">Site is served over HTTPS</span><span class="sev sev-critical">Critical</span><span class="ev">final URL: http://127.0.0.1:5000/</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Anyone on the same Wi-Fi or network path can read or alter traffic, steal sessions and inject malicious content.</p></div><div><h4>How to fix it</h4><p>Serve the whole site over HTTPS with a valid certificate (e.g. Let&#x27;s Encrypt).</p></div></div><pre># nginx
-listen 443 ssl http2;
-ssl_certificate     /etc/letsencrypt/live/example/fullchain.pem;
-ssl_certificate_key /etc/letsencrypt/live/example/privkey.pem;</pre><p class="map">Maps to OWASP A02:2021 Cryptographic Failures; ISO 27001 A.8.24 Use of cryptography, A.5.14 Information transfer; CIS 3.10.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">HTTP redirects to HTTPS</span><span class="sev sev-high">High</span><span class="ev">HTTP 200, no redirect to HTTPS</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Users who type the plain http:// address stay on an unencrypted connection and can be downgraded or hijacked.</p></div><div><h4>How to fix it</h4><p>Redirect all port-80 traffic to HTTPS with a permanent redirect.</p></div></div><pre># nginx
-server { listen 80; return 301 https://$host$request_uri; }</pre><p class="map">Maps to OWASP A02:2021 Cryptographic Failures; ISO 27001 A.8.24 Use of cryptography, A.8.20 Networks security; CIS 3.10.</p></div></details><h2>Browser hardening<span class="pen">50 / 100</span></h2><details class="chk fail" open><summary><span class="box"></span><span class="t">Content-Security-Policy without unsafe directives</span><span class="sev sev-medium">Medium</span><span class="ev">header absent</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>If an XSS bug exists, an attacker&#x27;s script runs freely: it can steal sessions or rewrite the page. CSP limits the damage.</p></div><div><h4>How to fix it</h4><p>Define a CSP that whitelists script sources and avoids &#x27;unsafe-inline&#x27; / &#x27;unsafe-eval&#x27;.</p></div></div><pre>add_header Content-Security-Policy &quot;default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;; frame-ancestors &#x27;none&#x27;&quot; always;</pre><p class="map">Maps to OWASP A03:2021 Injection (XSS), A05:2021 Security Misconfiguration; ISO 27001 A.8.26 Application security requirements, A.8.9 Configuration management; CIS 16.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">Clickjacking protection (X-Frame-Options / frame-ancestors)</span><span class="sev sev-medium">Medium</span><span class="ev">header absent</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Attackers can embed the site in an invisible frame and trick users into clicking buttons they cannot see.</p></div><div><h4>How to fix it</h4><p>Send X-Frame-Options: DENY (or SAMEORIGIN) or a CSP frame-ancestors directive.</p></div></div><pre>add_header X-Frame-Options &quot;DENY&quot; always;</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.8.9 Configuration management, A.8.26 Application security requirements; CIS 4.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">X-Content-Type-Options: nosniff</span><span class="sev sev-low">Low</span><span class="ev">header absent or not nosniff</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Browsers may guess file types and execute an uploaded file as a script (MIME sniffing).</p></div><div><h4>How to fix it</h4><p>Send X-Content-Type-Options: nosniff on all responses.</p></div></div><pre>add_header X-Content-Type-Options &quot;nosniff&quot; always;</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.8.9 Configuration management; CIS 4.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">Referrer-Policy</span><span class="sev sev-low">Low</span><span class="ev">header absent</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Full URLs (possibly containing tokens or IDs) leak to third-party sites through the Referer header.</p></div><div><h4>How to fix it</h4><p>Set Referrer-Policy to strict-origin-when-cross-origin or stricter.</p></div></div><pre>add_header Referrer-Policy &quot;strict-origin-when-cross-origin&quot; always;</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.8.9 Configuration management, A.5.14 Information transfer; CIS 4.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">Permissions-Policy</span><span class="sev sev-low">Low</span><span class="ev">header absent</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Embedded content can request camera, microphone or geolocation access unless explicitly restricted.</p></div><div><h4>How to fix it</h4><p>Disable browser features the site does not need.</p></div></div><pre>add_header Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot; always;</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.8.9 Configuration management; CIS 4.1.</p></div></details><h2>Session security<span class="pen">38 / 100</span></h2><details class="chk fail" open><summary><span class="box"></span><span class="t">Cookies set the Secure flag</span><span class="sev sev-high">High</span><span class="ev">missing on: session</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Cookies without Secure can be sent over plain HTTP and captured on the network, enabling session hijacking.</p></div><div><h4>How to fix it</h4><p>Add the Secure attribute to every cookie.</p></div></div><pre>Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax</pre><p class="map">Maps to OWASP A02:2021 Cryptographic Failures, A07:2021 Identification and Authentication Failures; ISO 27001 A.8.5 Secure authentication, A.8.24 Use of cryptography; CIS 3.10.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">Cookies set the HttpOnly flag</span><span class="sev sev-medium">Medium</span><span class="ev">missing on: session</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>JavaScript (including injected scripts) can read the cookie and send the session to an attacker.</p></div><div><h4>How to fix it</h4><p>Add HttpOnly to session and authentication cookies.</p></div></div><pre>Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax</pre><p class="map">Maps to OWASP A07:2021 Identification and Authentication Failures; ISO 27001 A.8.5 Secure authentication, A.8.26 Application security requirements; CIS 16.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">Cookies set the SameSite attribute</span><span class="sev sev-medium">Medium</span><span class="ev">missing on: session</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Other sites can make the browser send the cookie with forged requests (CSRF).</p></div><div><h4>How to fix it</h4><p>Use SameSite=Lax (default) or Strict for session cookies.</p></div></div><pre>Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax</pre><p class="map">Maps to OWASP A01:2021 Broken Access Control, A07:2021 Identification and Authentication Failures; ISO 27001 A.8.5 Secure authentication, A.8.26 Application security requirements; CIS 16.1.</p></div></details><h2>Information disclosure<span class="pen">88 / 100</span></h2><details class="chk fail" open><summary><span class="box"></span><span class="t">Server header does not reveal a version</span><span class="sev sev-low">Low</span><span class="ev">Server: Werkzeug/3.1.9 Python/3.12.3, Apache/2.2.8 (Ubuntu) PHP/5.2.4</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Exact software versions let attackers pick known exploits without any guesswork.</p></div><div><h4>How to fix it</h4><p>Remove the version from the Server header.</p></div></div><pre># nginx
-server_tokens off;
-# apache
-ServerTokens Prod</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration, A06:2021 Vulnerable and Outdated Components; ISO 27001 A.8.9 Configuration management, A.8.8 Management of technical vulnerabilities; CIS 4.1, 7.1.</p></div></details><details class="chk fail" open><summary><span class="box"></span><span class="t">X-Powered-By header is not exposed</span><span class="sev sev-low">Low</span><span class="ev">X-Powered-By: PHP/5.2.4</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Reveals the backend technology stack and version, which narrows down the attacker&#x27;s research.</p></div><div><h4>How to fix it</h4><p>Remove the X-Powered-By header at the framework or proxy level.</p></div></div><pre># nginx
-proxy_hide_header X-Powered-By;</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.8.9 Configuration management; CIS 4.1.</p></div></details><h2>Governance<span class="pen">100 / 100</span></h2><details class="chk fail" open><summary><span class="box"></span><span class="t">security.txt vulnerability disclosure contact</span><span class="sev sev-info">Advisory</span><span class="ev">no /.well-known/security.txt</span></summary><div class="body"><div class="two"><div><h4>What an attacker could do</h4><p>Researchers who find a flaw have no official channel, so reports are lost or disclosed publicly.</p></div><div><h4>How to fix it</h4><p>Publish /.well-known/security.txt with Contact and Expires fields (RFC 9116).</p></div></div><pre>Contact: mailto:security@example.com
-Expires: 2027-12-31T00:00:00Z</pre><p class="map">Maps to OWASP A05:2021 Security Misconfiguration; ISO 27001 A.6.8 Information security event reporting; CIS 7.1.</p></div></details><h2>ISO/IEC 27001:2022 controls affected</h2><table><tr><td class="pen">A.8.9</td><td>Configuration management</td><td class="tally"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></td></tr><tr><td class="pen">A.8.26</td><td>Application security requirements</td><td class="tally"><i></i><i></i><i></i><i></i></td></tr><tr><td class="pen">A.8.24</td><td>Use of cryptography</td><td class="tally"><i></i><i></i><i></i></td></tr><tr><td class="pen">A.8.5</td><td>Secure authentication</td><td class="tally"><i></i><i></i><i></i></td></tr><tr><td class="pen">A.5.14</td><td>Information transfer</td><td class="tally"><i></i><i></i></td></tr><tr><td class="pen">A.8.20</td><td>Networks security</td><td class="tally"><i></i></td></tr><tr><td class="pen">A.8.8</td><td>Management of technical vulnerabilities</td><td class="tally"><i></i></td></tr><tr><td class="pen">A.6.8</td><td>Information security event reporting</td><td class="tally"><i></i></td></tr></table><p class="note">One mark for each failed check that maps to the control.</p>
-<div class="foot"><p>Score: 100 minus 25 per critical, 15 per high, 8 per medium and 3 per low failed check. Grades: A from 90, B from 80, C from 70, D from 60.</p>
-<p>Use only on systems you own or have written permission to test.</p><p>1 check(s) did not apply to this target and were left out.</p></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jagawasi is a passive web security posture auditor that turns technical findings into actionable remediation and governance context.">
+  <meta name="theme-color" content="#101820">
+  <title>Jagawasi — Web Security Posture &amp; Compliance Intelligence</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111c27;--panel2:#152331;--text:#edf4f8;--muted:#a8b8c5;--line:#293b4b;--accent:#78e0c3;--accent2:#8db7ff;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#183044 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{padding:26px 0;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.12em;font-size:1.05rem}.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+    .hero{padding:94px 0 76px;max-width:850px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #315447;background:#10251f;color:var(--accent);padding:6px 12px;border-radius:99px;font-size:.82rem;font-weight:650;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    h1{font-size:clamp(2.55rem,6vw,4.65rem);line-height:1.04;letter-spacing:-.055em;margin:24px 0 20px;max-width:900px}.gradient{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.16rem;color:var(--muted);max-width:720px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--text)}.btn.primary{background:var(--accent);color:#082018;border-color:var(--accent)}.btn:hover{text-decoration:none;transform:translateY(-1px)}
+    section{padding:46px 0}.section-head{max-width:720px;margin-bottom:24px}h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}p{margin:0 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{font-size:1.05rem;margin:0 0 8px}.card p{color:var(--muted);font-size:.94rem;margin:0}.icon{font-size:1.3rem;margin-bottom:12px;display:block}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{padding-left:19px;color:var(--muted);margin:10px 0 0}.list li{margin:7px 0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.tag{border:1px solid var(--line);background:#101923;border-radius:7px;padding:6px 10px;color:#c5d4df;font-size:.85rem}
+    .notice{border:1px solid #6b5730;background:#241f14;color:#e7d7ad;border-radius:12px;padding:16px 18px;font-size:.92rem}.cta{background:linear-gradient(120deg,#142c34,#14243a);border:1px solid #31505b;border-radius:16px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta p{color:var(--muted);margin:6px 0 0}.cta h2{font-size:1.5rem}footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:.88rem}
+    @media(max-width:760px){.hero{padding:68px 0 50px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./">JAGAWASI</a><nav class="navlinks" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#capabilities">Capabilities</a><a href="#method">Methodology</a><a href="#mapping">Control mapping</a></nav></div></header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="overview">
+      <span class="eyebrow"><span class="dot"></span> PASSIVE WEB SECURITY POSTURE AUDITOR</span>
+      <h1>Make web security findings <span class="gradient">clear, actionable, and accountable.</span></h1>
+      <p class="lead">Jagawasi is a Python-based project for assessing website security configuration and translating technical observations into risk context, remediation guidance, and governance references.</p>
+      <div class="actions"><a class="btn primary" href="./sample-report.html">View sample security report ↗</a><a class="btn" href="https://github.com/Zain220706-arch/Jagawasi">Explore source code ↗</a></div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Web security</span><span class="tag">Security auditing</span><span class="tag">GRC</span><span class="tag">Flask</span></div>
+    </section>
+    <section id="capabilities">
+      <div class="section-head"><h2>What Jagawasi examines</h2><p class="muted">A focused set of passive checks designed to identify common security configuration gaps without attempting exploitation.</p></div>
+      <div class="grid">
+        <article class="card"><span class="icon">↗</span><h3>Transport security</h3><p>TLS availability and HTTP-to-HTTPS behavior, helping highlight risks from unencrypted connections.</p></article>
+        <article class="card"><span class="icon">▤</span><h3>Browser hardening</h3><p>HTTP security headers such as Content-Security-Policy, frame protections, and browser feature policies.</p></article>
+        <article class="card"><span class="icon">◈</span><h3>Session security</h3><p>Cookie attributes including Secure, HttpOnly, and SameSite that help protect browser sessions.</p></article>
+        <article class="card"><span class="icon">⌕</span><h3>Information disclosure</h3><p>Review of response headers that may reveal server or framework implementation details.</p></article>
+        <article class="card"><span class="icon">✓</span><h3>Actionable findings</h3><p>Findings include severity, potential attacker impact, remediation guidance, and configuration examples.</p></article>
+        <article class="card"><span class="icon">⌘</span><h3>Developer workflow</h3><p>Command-line execution, machine-readable reports, and CI-friendly exit behavior for repeatable checks.</p></article>
+      </div>
+    </section>
+    <section id="method">
+      <div class="section-head"><h2>Designed for responsible assessment</h2><p class="muted">Jagawasi emphasizes low-impact observation and explicit authorization.</p></div>
+      <div class="split">
+        <article class="card"><h3>Passive by design</h3><ul class="list"><li>Uses ordinary HTTP GET requests and a TLS handshake.</li><li>No exploit payloads, fuzzing, brute force, or destructive testing.</li><li>Requires confirmation that the operator owns the target or has written authorization.</li></ul></article>
+        <article class="card"><h3>From findings to decisions</h3><ul class="list"><li>Prioritizes findings by severity.</li><li>Explains why each issue matters.</li><li>Provides practical remediation examples.</li><li>Connects technical checks with recognized security and governance references.</li></ul></article>
+      </div>
+      <div class="notice" style="margin-top:18px"><strong>Important:</strong> Jagawasi is an educational security assessment project, not a certification or a substitute for a full penetration test, formal audit, or compliance assessment. Only use it on systems you own or have written permission to assess.</div>
+    </section>
+    <section id="mapping">
+      <div class="section-head"><h2>Technical checks with governance context</h2><p class="muted">The project maps relevant findings to selected references to help explain how technical configuration relates to broader security practices.</p></div>
+      <div class="grid">
+        <article class="card"><h3>OWASP Top 10 (2021)</h3><p>Connects relevant web application security findings to common risk categories.</p></article>
+        <article class="card"><h3>ISO/IEC 27001:2022 Annex A</h3><p>References selected controls related to configuration, cryptography, authentication, and information transfer.</p></article>
+        <article class="card"><h3>CIS Controls v8</h3><p>Provides additional defensive control context for selected findings.</p></article>
+      </div>
+    </section>
+    <section>
+      <div class="cta"><div><h2>Explore the project</h2><p>Review the implementation, documentation, and sample output.</p></div><div class="actions" style="margin:0"><a class="btn primary" href="https://github.com/Zain220706-arch/Jagawasi">GitHub repository ↗</a><a class="btn" href="./sample-report.html">Sample report ↗</a></div></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Jagawasi · Web Security Posture &amp; Compliance Intelligence · Built as an independent learning project.</div></footer>
+</body>
+</html>
