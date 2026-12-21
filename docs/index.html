@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jagawasi is a passive web security posture auditor that turns technical findings into actionable remediation and governance context.">
+  <meta name="theme-color" content="#101820">
+  <title>Jagawasi — Web Security Posture &amp; Compliance Intelligence</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111c27;--panel2:#152331;--text:#edf4f8;--muted:#a8b8c5;--line:#293b4b;--accent:#78e0c3;--accent2:#8db7ff;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#183044 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{padding:26px 0;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.12em;font-size:1.05rem}.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+    .hero{padding:94px 0 76px;max-width:850px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #315447;background:#10251f;color:var(--accent);padding:6px 12px;border-radius:99px;font-size:.82rem;font-weight:650;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    h1{font-size:clamp(2.55rem,6vw,4.65rem);line-height:1.04;letter-spacing:-.055em;margin:24px 0 20px;max-width:900px}.gradient{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.16rem;color:var(--muted);max-width:720px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--text)}.btn.primary{background:var(--accent);color:#082018;border-color:var(--accent)}.btn:hover{text-decoration:none;transform:translateY(-1px)}
+    section{padding:46px 0}.section-head{max-width:720px;margin-bottom:24px}h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}p{margin:0 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{font-size:1.05rem;margin:0 0 8px}.card p{color:var(--muted);font-size:.94rem;margin:0}.icon{font-size:1.3rem;margin-bottom:12px;display:block}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{padding-left:19px;color:var(--muted);margin:10px 0 0}.list li{margin:7px 0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.tag{border:1px solid var(--line);background:#101923;border-radius:7px;padding:6px 10px;color:#c5d4df;font-size:.85rem}
+    .notice{border:1px solid #6b5730;background:#241f14;color:#e7d7ad;border-radius:12px;padding:16px 18px;font-size:.92rem}.cta{background:linear-gradient(120deg,#142c34,#14243a);border:1px solid #31505b;border-radius:16px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta p{color:var(--muted);margin:6px 0 0}.cta h2{font-size:1.5rem}footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:.88rem}
+    @media(max-width:760px){.hero{padding:68px 0 50px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./">JAGAWASI</a><nav class="navlinks" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#capabilities">Capabilities</a><a href="#method">Methodology</a><a href="#mapping">Control mapping</a></nav></div></header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="overview">
+      <span class="eyebrow"><span class="dot"></span> PASSIVE WEB SECURITY POSTURE AUDITOR</span>
+      <h1>Make web security findings <span class="gradient">clear, actionable, and accountable.</span></h1>
+      <p class="lead">Jagawasi is a Python-based project for assessing website security configuration and translating technical observations into risk context, remediation guidance, and governance references.</p>
+      <div class="actions"><a class="btn primary" href="./sample-report.html">View sample security report ↗</a><a class="btn" href="https://github.com/Zain220706-arch/Jagawasi">Explore source code ↗</a></div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Web security</span><span class="tag">Security auditing</span><span class="tag">GRC</span><span class="tag">Flask</span></div>
+    </section>
+    <section id="capabilities">
+      <div class="section-head"><h2>What Jagawasi examines</h2><p class="muted">A focused set of passive checks designed to identify common security configuration gaps without attempting exploitation.</p></div>
+      <div class="grid">
+        <article class="card"><span class="icon">↗</span><h3>Transport security</h3><p>TLS availability and HTTP-to-HTTPS behavior, helping highlight risks from unencrypted connections.</p></article>
+        <article class="card"><span class="icon">▤</span><h3>Browser hardening</h3><p>HTTP security headers such as Content-Security-Policy, frame protections, and browser feature policies.</p></article>
+        <article class="card"><span class="icon">◈</span><h3>Session security</h3><p>Cookie attributes including Secure, HttpOnly, and SameSite that help protect browser sessions.</p></article>
+        <article class="card"><span class="icon">⌕</span><h3>Information disclosure</h3><p>Review of response headers that may reveal server or framework implementation details.</p></article>
+        <article class="card"><span class="icon">✓</span><h3>Actionable findings</h3><p>Findings include severity, potential attacker impact, remediation guidance, and configuration examples.</p></article>
+        <article class="card"><span class="icon">⌘</span><h3>Developer workflow</h3><p>Command-line execution, machine-readable reports, and CI-friendly exit behavior for repeatable checks.</p></article>
+      </div>
+    </section>
+    <section id="method">
+      <div class="section-head"><h2>Designed for responsible assessment</h2><p class="muted">Jagawasi emphasizes low-impact observation and explicit authorization.</p></div>
+      <div class="split">
+        <article class="card"><h3>Passive by design</h3><ul class="list"><li>Uses ordinary HTTP GET requests and a TLS handshake.</li><li>No exploit payloads, fuzzing, brute force, or destructive testing.</li><li>Requires confirmation that the operator owns the target or has written authorization.</li></ul></article>
+        <article class="card"><h3>From findings to decisions</h3><ul class="list"><li>Prioritizes findings by severity.</li><li>Explains why each issue matters.</li><li>Provides practical remediation examples.</li><li>Connects technical checks with recognized security and governance references.</li></ul></article>
+      </div>
+      <div class="notice" style="margin-top:18px"><strong>Important:</strong> Jagawasi is an educational security assessment project, not a certification or a substitute for a full penetration test, formal audit, or compliance assessment. Only use it on systems you own or have written permission to assess.</div>
+    </section>
+    <section id="mapping">
+      <div class="section-head"><h2>Technical checks with governance context</h2><p class="muted">The project maps relevant findings to selected references to help explain how technical configuration relates to broader security practices.</p></div>
+      <div class="grid">
+        <article class="card"><h3>OWASP Top 10 (2021)</h3><p>Connects relevant web application security findings to common risk categories.</p></article>
+        <article class="card"><h3>ISO/IEC 27001:2022 Annex A</h3><p>References selected controls related to configuration, cryptography, authentication, and information transfer.</p></article>
+        <article class="card"><h3>CIS Controls v8</h3><p>Provides additional defensive control context for selected findings.</p></article>
+      </div>
+    </section>
+    <section>
+      <div class="cta"><div><h2>Explore the project</h2><p>Review the implementation, documentation, and sample output.</p></div><div class="actions" style="margin:0"><a class="btn primary" href="https://github.com/Zain220706-arch/Jagawasi">GitHub repository ↗</a><a class="btn" href="./sample-report.html">Sample report ↗</a></div></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Jagawasi · Web Security Posture &amp; Compliance Intelligence · Built as an independent learning project.</div></footer>
+</body>
+</html>
