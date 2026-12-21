@@ -1,5 +1,3 @@
-# LinkedIn copy (edit with your own numbers)
-
 ## Project entry
 **Jagawasi – Web Security Posture & Compliance Intelligence**
 Built a Python tool that passively audits a website's TLS, HTTP security headers, cookies and information disclosure, then produces a scored report mapped to OWASP Top 10, ISO/IEC 27001:2022 Annex A and CIS Controls v8. Each finding includes attacker impact, remediation and a ready-to-use configuration snippet. Includes a Flask dashboard, a consent gate, CI-friendly exit codes and a local before/after lab (score improved from 0 to XX after hardening).
